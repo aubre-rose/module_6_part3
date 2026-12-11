@@ -41,9 +41,9 @@ jobs:
       - name: Update Kubernetes Manifests
         run: |
           # Update the image tags in the YAML files using sed
-          sed -i "s|image: ghcr.io/.*backend.*|image: ghcr.io/${{ github.repository }}-backend:${{ github.sha }}|g" k8s/backend-deployment.yaml
-          sed -i "s|image: ghcr.io/.*transactions.*|image: ghcr.io/${{ github.repository }}-transactions:${{ github.sha }}|g" k8s/transactions-deployment.yaml
-          sed -i "s|image: ghcr.io/.*studentportfolio.*|image: ghcr.io/${{ github.repository }}-studentportfolio:${{ github.sha }}|g" k8s/studentportfolio-deployment.yaml
+          sed -i "s|image: ghcr.io/.*backend.*|image: ghcr.io/${{ github.repository }}-backend:${{ github.sha }}|g" k8s/10-backend-deployment.yaml
+          sed -i "s|image: ghcr.io/.*transactions.*|image: ghcr.io/${{ github.repository }}-transactions:${{ github.sha }}|g" k8s/20-transactions-deployment.yaml
+          sed -i "s|image: ghcr.io/.*studentportfolio.*|image: ghcr.io/${{ github.repository }}-studentportfolio:${{ github.sha }}|g" k8s/30-studentportfolio-deployment.yaml
 
       - name: Push to GitOps Repository
         env:
